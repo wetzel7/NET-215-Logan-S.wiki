@@ -48,6 +48,6 @@ In this lab, students will observe traffic in a simple LAN. The goal of this lab
 > * Internet Control Message Protocol: Contains the decode of the ICMP Header
 
 > Deliverables 
-> * Identify the field in the Ethernet header that indicates the next layer's header
+> * Identify the field in the Ethernet header that indicates the next layer's header 
 > * Identify the field in the IPv4 header that indicates the next layer's header
-> * Look at the very first 6 bytes in the packet- what is the purpose/role of those bytes?
+> * Look at the very first 6 bytes in the packet- what is the purpose/role of those bytes? (Destination MAC)
