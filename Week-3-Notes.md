@@ -153,5 +153,8 @@ Common ethertype fields:
 
 <img width="373" height="370" alt="image" src="https://github.com/user-attachments/assets/4b6ca97c-1229-4b00-9e26-98f4c3924fc5" />
 
+### Discussion Notes
+
+
 
 
