@@ -149,6 +149,9 @@ Common ethertype fields:
 
 <img width="654" height="359" alt="image" src="https://github.com/user-attachments/assets/2d2b1f49-f9d8-4357-b58f-57ef1b75c476" />
 
+### ARP Header Packet Format
+
+<img width="373" height="370" alt="image" src="https://github.com/user-attachments/assets/4b6ca97c-1229-4b00-9e26-98f4c3924fc5" />
 
 
 
