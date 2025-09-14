@@ -178,4 +178,6 @@ ICMP types and codes:
 
 <img width="915" height="442" alt="{32E15037-B6A9-4E41-A0C9-415521885A53}" src="https://github.com/user-attachments/assets/eebe5c3c-3bb9-4d30-bd7c-2b563375e173" />
 
+Codes elaborate on what happened in the actual packet, specific reason
+
 
