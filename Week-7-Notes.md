@@ -154,6 +154,23 @@ Example:
 - MAC address: 00-21-9b-41-6B-D5
 - IPv6 address NET_SUB_64_bits:0021:9bff:fe41:6bd5
 
+Suppose we are given an IPv6 network ID of abcd:ef01:2345:6789, and have a device with the MAC address 00:50:b6:28:d0:12. What would the device's IPv6 address be if we used EUI-64 to generate it?
+> IPv6 network prefix abcd:ef01:2345:6789
+>
+> MAC 00:50:b6:28:d0:12
+>
+> Split MAC into two 3-byte halves 00:50:b6 and 28:d0:12
+>
+> insert ff:fe in the middle 00:50:b6:ff:fe:28:d0:12
+> 
+> flip the universal local bit in the first byte (00 -> 02)
+>
+> Interface ID becomes 02:50:b6:ff:fe:28:d0:12
+>
+> groups into 16 bit hextets -> 0250:b6ff:fe28:d012
+>
+> resulting IPv6 Address abcd:ef01:2345:6789:0250:b6ff:fe28:d012
+
 <img width="661" height="201" alt="{FFD4DA4A-93DA-4E7B-98C9-3C447D198338}" src="https://github.com/user-attachments/assets/f03497cb-41a9-42e6-ad71-f0f3e8e84dc0" />
 
 ### IPv6 and v4 other differences
