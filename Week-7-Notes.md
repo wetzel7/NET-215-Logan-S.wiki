@@ -165,4 +165,140 @@ Example:
 
 - No ARP: neighbor discovery and router advertisements/solicitations used instead, required ICMPv6 and Link Local Addresses
 - ICMPv6
-> Recall
+> Recall that ICMPv4 was intended to have much broader functionality than simply pinging between devices
+>
+> ICMPv6 is critical to the function of IPv6 Networks as it supports:
+> - Neighbor Discovery
+> - Router Solicitation and Advertisements
+
+- Link Local Addresses
+
+### Link Local Addresses
+
+- An address that is assigned to an interface when it has not received an address any other way
+- Again, used more frequently in IPv6
+> Router solicitation
+>
+> Neighbor Discovery
+
+- IPv4 169.254.0.0/16 (usually only used to tell you DHCP is not working
+
+- IPv6 fe80::/10
+
+### Private IP's and Modern Networks
+
+- IPv4 "exhaustion"
+> All IPv4 addresses have been assigned by IANA
+>
+> Most Organizations have their own limited public IP addresses, or get some from their ISP
+>
+>Organizations typically have more systems than public IP's - So...
+
+- Must use Private IP ranges for internal systems 
+> 10.0.0.0/8
+>
+> 172.16.0.0/12
+>
+> 192.168.0.0/16
+- Private IP ranges are **not** routable on the internet
+
+**So how do machines with Private IPs connect to the Internet?**
+
+### NAT
+
+**Network Address translation** (NAT) is a method of:
+- **remapping one IP address** space into another
+- By **modifying** network address information in **internet protocol(IP) datagram** packet headers while they are in transit across a traffic **routing device**
+
+### NAT in our Labs
+
+<img width="685" height="290" alt="{FF8FD9DC-73B6-417A-AB2C-8BCE19324BCA}" src="https://github.com/user-attachments/assets/e72d611e-7a57-432f-8531-c7f15be84f9c" />
+
+### NAT and the Enterprise
+
+Let's look at a medical center scenario - 
+- Assume that the center's ISP has provided the public IP network:
+> 210.84.27.0/24 - that is 254 Public IPs
+> 
+> may be enough for the few dozen public-facing servers they operate
+> 
+> but what about the 1,000s of clients?
+
+NAT can help! 
+
+- General Rule: Clients make connections outbound
+- Clients can share public IP's
+- A "NAT" router has to translate the private - to - public IP's
+- And keeps track of those translations so return packets can go to the right client
+
+<img width="415" height="239" alt="{C2A261CB-508E-439A-BC6A-07E1CC6A01B2}" src="https://github.com/user-attachments/assets/f6905f32-6a4a-4c62-b156-8fc38b4db9a0" />
+
+### Why NAT
+
+- IPv4 Address Exhaustion
+- NAT allows us to use private IP addresses on internal networks and share publicly routable addresses on the internet
+- E.g. An organization with 1,000 users might be assigned 202.202.202.128/25 by their isp (126 public IPs!)
+
+### NAT and security
+
+- NAT can provide some security, although not the primary purpose
+
+- Hosts using private IPs cannot typically be directly accessed from outside (inbound)
+
+<img width="525" height="257" alt="{12010F1A-24F4-4806-AE07-DE16F2D4B0DE}" src="https://github.com/user-attachments/assets/ee9b3832-0f65-4251-984b-c4efba2fb772" />
+
+### NAT - IP Masquerading
+
+- The type of NAT we use in labs is called IP masquerading
+
+- Very common on client networks
+> Those making outbound connections
+>
+> No servers that need to be accessed from the internet
+
+- In IP masquerading 
+> The **Private Source IP** address that is changed into a **Public** IP adress as the **new** source address of the outgoing IP packet
+
+- Enables communication through the router only when the conversation originates inside the masqueraded network
+
+- E.x., A client inside the masqueraded network can browse a website outside,
+- but a web client outside could not browse a website hosted inside the masqueraded network
+- "Masquerading" routers keep stateful translation tables of each conversation to "remember" the original source address when packets return during this conversation
+
+### PAT - Port Address translation
+
+- Port Address Translation (PAT) is a common implementation of IP masquerading NAT
+- PAT permits multiple devices on a local area network (LAN) to be mapped to a single public IP address
+- The goal of PAT is to conserve IP addresses
+- Masquerading is a secondary goal
+- Very widely used
+> Most enterprises use PAT for client and wireless subnets
+> Most ISPs use NAT for home networks
+
+### How PAT Works
+
+- PAT devices use the source TCP port number as a way to keep track of different sessions
+
+- For client to server packets:
+> - Destination Port is the service (22/ssh, 80/http)
+> - Source port is "ephemeral (1-65535) (client just picks one)
+> - PAT router uses source port to track sessions
+> - PAT router uses a table for tracking
+
+<img width="777" height="477" alt="{A01F2707-6C70-41A0-A977-6CA3D0E851B1}" src="https://github.com/user-attachments/assets/46e14a58-6f89-4048-ab35-c2acc3adb576" />
+
+### Other considerations for NAT
+
+- IP masquerading and PAT is one common implementation of NAT
+- However, there are other methods (static, dynamic, port forwarding...) that address such issues as:
+> Internet access to servers using private IP address (inbound NAT)
+>
+> Remapping from one private network to another
+>
+> And more that will be covered in sys admin and net design class
+
+### Takeaways on NAT for 215
+
+- Just like a router will re-write layer 2 header of a packet at every hop
+- A router preforming NAT will also rewrite the layer 3 header with a new source IP
+- And, that router needs to build a table to keep track of those translations, so response packets are sent to the proper client
