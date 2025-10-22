@@ -209,3 +209,131 @@ A couple of additional points:
 - 32-bit #'s are big in decimal!
 - Wireshark includes the option to view relative sequence #'s 
 > Displays initial SEQ# as 0
+
+### TCP: Sliding Window Acknowledgement System
+
+This is the process TCP uses to deal with Reliability and Flow control
+
+As we learned last time TCP:
+- Assigns a unique consecutive sequence number based on bytes sent
+- The reciever uses the numbers to put data in the correct order
+- Can also be used to discard duplicate packets and identify missing ones
+
+### TCP uses Positive Acknowledgement with Retransmissions (PAR) with enhancements
+
+- Study the following diagram:
+> Message 4 was lost in transit
+>
+> Using message id's (SEQ#'s in TCP)
+>
+> Receiver is setting a limit on messages it can receive with each ACK
+>
+> Sender using a timer
+
+<img width="693" height="603" alt="{A7C58CC2-762D-4435-9862-0EF04851FB50}" src="https://github.com/user-attachments/assets/9a113a73-9920-4940-b066-0de5443cb344" />
+
+### TCP: Sliding Windows
+
+- But sequence numbers on their own are not enough!
+- What happened when Device A sends all it packets
+> What if B cannot handle all of them at once?
+>
+> What if B needs time to put the packets back in order?
+>
+> What if B needs time to realize a Packet is missing and notify A?
+>
+> Should B ACK every packet or could they acknowledge a bunch at a time?
+- How could you address this?
+
+### TCP Window Size
+
+- As we saw, the receiver can inform the sender of a "limit" to the number of bytes it can receive
+- This is set in the 16 bit "Window" field in the TCP header
+- Also known as the "TCP receive window"
+- This field tells the sender how much data can be sent on the wire before acknowledgement is recieved
+- If the receiver is not able to process the data as fast as it arrives
+> Gradually the receive buffer will fill
+>
+> and it will reduce TCP window size in its ACKs
+>
+> This will alert the sender to reduce the amount of data sent
+>
+> And/or allow the receiver time to clear the buffer
+- AKA Sliding Window
+
+### TCP Sliding Windows
+
+General Principles:
+- Improve efficiency and reliability by:
+> Receiver indicating how many bytes they can handle right now (aka how many pieces of paper can be received)
+>
+> Sender knowing how many bytes it can send
+>
+> Sender knowing how many bytes it should send between ACKs from receiver
+
+### TCP Sliding Windows - Handshake
+
+During the handshake:
+- Client and Server set their initial Window Size
+- Server often smaller (it sends data)
+> 5840 in this example
+- Client is larger (it receives a lot)
+> 65,535 in this example
+
+<img width="645" height="572" alt="{BE310EE0-248C-4CFA-ACDA-BB6A8099AB0D}" src="https://github.com/user-attachments/assets/cede4ebe-f092-4249-be2f-a4078e9f083c" />
+
+### TCP Zero Window
+
+When a client advertises a zero value for its window size:
+- Indicates that the TCP receive buffer is full and it cannot receive any more data
+- It may have stuck processor or be busy with another task
+- When the client resumes digesting data, it will send a TCP Window Update packet
+- This will advertise an increased window size and the flow will resume
+
+<img width="814" height="132" alt="{29EC58AE-7F7F-48C7-B4FD-EBF8EFC04967}" src="https://github.com/user-attachments/assets/94d03807-9af3-4daa-bc7a-48b96e26cae3" />
+
+### TCP Window Size
+
+- On High-Performance/reliable networks, 65,535 bytes between ACK's may be too low
+- A TCP Option was introduced to allow exponential increase in window size: window scale factor
+- Remember those options
+
+<img width="529" height="317" alt="{062B5B56-D7D1-4A31-84EC-791451B423E3}" src="https://github.com/user-attachments/assets/ba817760-b9a8-4611-be60-0ea87d60a98b" />
+
+### Window Scale factor
+
+- OPTION Set in TCP Header during SYN headers of Handshake
+> Used for rest of session/connection
+>
+> Window Scale = 2^X * 65,535
+>
+> Where X = scale factor (1-14) found in the option header
+- So if factor is 14, window size can be just over 1 GB
+
+### Window Scale Factor Example
+
+- SYN Packet:
+> Options Field
+>
+> Window Scale =7
+>
+> 2^7 = 128
+
+So windows size will be multiplied by 128 in subsequent packets 
+
+<img width="1024" height="507" alt="{9904F031-B728-478B-B906-27D905AF42D7}" src="https://github.com/user-attachments/assets/97a1c2fd-248f-4096-821d-90b08cc997db" />
+
+### Window Scale Factor Example #2
+
+- A later packet in same session
+- Scale factor:
+> Multiply by 128 bytes
+>
+> window size = 229
+>
+> 229*128=
+>
+> 29312 window
+
+<img width="927" height="385" alt="{C2886CC1-7105-4B15-8222-445A0B049D3B}" src="https://github.com/user-attachments/assets/6a19f763-929c-4647-8cda-383a4671d609" />
+
