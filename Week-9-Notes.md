@@ -337,3 +337,73 @@ So windows size will be multiplied by 128 in subsequent packets
 
 <img width="927" height="385" alt="{C2886CC1-7105-4B15-8222-445A0B049D3B}" src="https://github.com/user-attachments/assets/6a19f763-929c-4647-8cda-383a4671d609" />
 
+### Review Missing Segment
+
+We have yet to address the "stopwatch" 
+
+This is the "retransmission timer"
+
+How long the sender waits for an ACK before resending
+
+<img width="696" height="616" alt="{2B51021C-BAD3-4D54-8F38-E9E800155BF4}" src="https://github.com/user-attachments/assets/69b935bf-278a-4623-bd4b-c61008292175" />
+
+### Flow Control Challenges: Congestion
+
+Congestion results in delay
+
+- If Congestion Persists
+> The device will run out of memory and begin discarding packets
+- Retransmission can be used to recover lost packets
+> But retransmission sends more packets into the network
+- If the situation persists, network can become unusable
+- TCP attempts to avoid congestion collapse by monitoring the network and reacting quickly once congestion starts
+> sliding window and retransmission optimizations
+
+### Adaptive Retransmissions
+
+- TCP designers realized that a fixed timeout would not operate well for the internet
+> thus they chose to make TCP's retransmission adaptive
+- RTT (round trip time) for 4 packets is 
+> RTT1 = 45 MS
+>
+> RTT2 = 50 MS
+>
+> RTT3 = 47 MS
+>
+> RTT4 = 48 MS
+>
+> Average RTT = 47.5 MS
+
+- But what if those times were
+> RTT1 = 45 MS
+>
+> RTT2 = 47 MS
+>
+> RTT3 = 48 MS
+>
+> RTT4 = 50 MS
+>
+> Average RTT = 47.5 MS
+
+(network slowing down though)
+
+- How can TCP monitor internet delays?
+> TCP estimates round-trip delay for each active connection by measuring the time needed to receive a response
+>
+> TCP records the time at which the message was sent
+- When a response arrives
+> TCP subtracts the time the message was sent from the current time to produce a new estimate of the round trip delay for that connection
+- Timers are calculated by the system/upper layer application -- or by using the TCP timestamp OPTION
+- TCP Adaptive retransmission works well:
+- When the delay remains constant
+> TCP adjusts the retransmissions timeout to a value that is slightly longer than the mean round-trip delay
+- When delays start to vary
+> TCP adjusts the retransmission timeout to a value greater than the mean to accommodate peaks
+### TCP Estimated RTT
+
+- As it sends data packets and receives ACKs
+> tcp generates a sequence of round trip estimates
+>
+> It uses a statistical function to produce an exponential weighted moving average of RTT and an estimate of the variance
+- Using a weighted average helps TCP reset the retransmission timer
+> if the delay returns to a lower value after a temporary burst
