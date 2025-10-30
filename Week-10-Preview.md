@@ -145,3 +145,111 @@ broadcasts are layer 2 only
 layer 3 devices (routers and servers) can be configured as DHCP relays (aka helpers) - pick up broadcasts and forward to DHCP servers
 
 <img width="1039" height="503" alt="{49153412-48F2-4CC2-BD07-253871D30E4C}" src="https://github.com/user-attachments/assets/3d9430d4-06c9-4b6b-9a6b-adfb75cce63d" />
+
+#### Layer 4 addressing - software
+
+how can systems support multiple applications using a single IP address 
+- TCP and UDP use the concepts of ports and sockets for virtual software addressing
+- Ports and sockets enable many applications to function simultaneously on an IP device
+
+#### Layer 4 process multiplexing/de-multiplexing
+
+- this ex shows different applications communicating between a client and a server
+- sent data is multiplexed (bundled) for transmission using the same IP and physical connection
+- Received data is de multiplexed and passed to the appropriate application 
+
+<img width="621" height="509" alt="{031B48DD-3E95-4A4E-8538-DA9EFA3ECEBA}" src="https://github.com/user-attachments/assets/e1e9b6e5-9028-4dd1-b307-d0cf5f36bc7a" />
+
+#### How do systems keep track? TCP/UDP ports
+
+- Source and destinations port numbers are included in the TCP and UDP headers
+- 16 bit fields allow for 65535 possible ports
+- each port within a particular IP device identifies a particular software process
+- (de)multiplexing with port #'s
+
+<img width="586" height="471" alt="{3AEE474E-1433-4A04-8CB9-4AA74441FDB0}" src="https://github.com/user-attachments/assets/8a8e2989-a6c4-4deb-b20b-7f35f96dd39a" />
+
+#### Port # assignments
+
+IANA manages port-number assignments to ensure universal compatibility around the global internet
+- the numbers are divided into three ranges
+> well known port numbers used for common applications - 0-1023
+>
+> registered port numbers for other applications - 1024-49151
+>
+> private/dynaic port numbers that can be used without iana registration - 49152-65535
+- that being said - sys admins can change and configure port numbers easily
+
+#### Ports and the client server model
+
+- clients initiate communicating using TCP and UDP
+> they need to know port number of the server process
+- servers must port numbers known by their clients
+> thus well-known and registered port numbers identify server processes
+
+- Therefore clients send requests using known server port number as the dest port number ( a request to a web server with destination port 80)
+
+<img width="530" height="208" alt="{3E9DA531-B261-4264-936B-6C034EA4A673}" src="https://github.com/user-attachments/assets/3eed88e7-40ac-4768-ba4e-e06dd2e0af77" />
+
+#### Ephemeral ports (client ports)
+
+- Servers respond to clients
+> the client does not need a known port
+>
+> it can pick a random one and include it as the source port in the initial request
+>
+> the server will then know what port to send the response to
+
+<img width="1302" height="287" alt="{D74A715C-5467-4550-AF53-80C0FAA15A6E}" src="https://github.com/user-attachments/assets/95efea98-bba6-4b97-b94a-ea3ce7c684b1" />
+
+#### Sockets
+
+Socket: the overall identifier of a TCP/IP application process on a device is the combination of its IP address and port number 
+- specified using the notation <IP address>:<Port Number>
+- For example if you have a website running on IP address 41.199.222.3, the socket corresponding to the HTTP server 41.199.222.3:80
+
+#### Socket Pair 
+
+Socket pair: each connection is uniquely identified using the combination of the client socket and server socket
+
+Contains four elements:
+1. Client IP address
+2. Client Port
+3. Server IP address
+4. Server Port
+
+<img width="730" height="491" alt="{D0B19991-E673-440E-8347-CECD1FDB35A0}" src="https://github.com/user-attachments/assets/10901b8c-fa1a-4b29-937c-cb4730a0ab41" />
+
+#### What is UDP 
+
+- When it comes to transport layer protocols, there are two options to consider
+> Transmission Control Protocol (TCP): 
+1. Provides ports for transport layer addressing
+2. guarantees that data will arrive, arrive completely, and arrive in order
+3. Handles flow control with sliding windows systems
+> User Datagram Protocol (UDP):
+1. Provides ports for transport layer addressing 
+
+#### UDP Header
+
+<img width="1332" height="544" alt="{8B361AA0-AA36-4A1F-AF0D-8104251B2A98}" src="https://github.com/user-attachments/assets/5bfc85e1-5565-42b7-9853-79fca3b69df4" />
+
+#### Why use UDP
+
+- UDP is designed to be simple and fast
+- TCP requires more overhead
+- More overhead means more complexity which means less performance
+
+<img width="1168" height="290" alt="{8376B22D-7BB4-469E-92D8-C6CE112FABA1}" src="https://github.com/user-attachments/assets/64236cbb-5754-464a-9fde-317a918b3b3c" />
+
+UDP is a viable option when:
+- performance is more important than completeness
+> streaming is a common example, humans only notice significant disruptions, retransmissions are not helpful for a prior point in the stream
+- your exchanges are short and sweet
+> simple request/reply exhanges, such as dhcp and DNS
+- applications handes reliability elsewhere
+> some modern protocols use UDP and add some TCP-like features in the application layer (7)
+
+#### UDP vs TCP applications
+
+- TCP apps 
