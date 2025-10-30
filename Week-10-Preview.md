@@ -252,4 +252,16 @@ UDP is a viable option when:
 
 #### UDP vs TCP applications
 
-- TCP apps 
+- TCP apps
+> Need reliability and flow control
+>
+> don't care about the performance loss due to overhead
+>
+> ex, transferring files between machines uses tcp, because the loss of any portion of the file renders the data useless
+
+- UDP apps
+> Dont really care if some data is lost, such as streaming video or media
+>
+> Don't require acknowledgement or flow control functionality
+>
+> UDP is also a good match when the application itself chooses to provide some other mechanism to make up for lack of functionality in UDP
