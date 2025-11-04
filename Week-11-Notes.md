@@ -56,3 +56,53 @@ Just like with ARP, it would be inefficient to make systems and name servers con
 > balance the query volume to server (longer ttl)
 >
 > quicker propagation if a record changes (a new IP address) (shorter ttl)
+
+### DNS 
+
+Authoritative name servers contain "records" for the domains they are responsible for
+
+Resource records (RR): contain the name resolution information
+- Include: 
+> Name (FQDN(Fully Qualified Domain Name))
+>
+> Type (type of record)
+>
+> TTL
+>
+> Value (what the FQDN resolves to - either IP or other FQDN
+
+### Some Resource Records - Types
+
+- Type = (A (IPv4)) (AAAA (IPv6))
+> Name is the hostname
+>
+> Value is the IP address 
+>
+> This type is simply a hostmane-to-IP address mapping
+- Type = NS
+> Name is the domain e.g. champlain.edu
+>
+> Value is the hostname of the authoritative name server for this domain
+>
+> This type is used as a routing function for queries
+- Type = CNAME
+> Name is the alias name, e.g. www.champlain.com
+>
+> Value is the canonical name, e.g. servereast.backup2.amazoneast.com
+>
+> This type simply provides the canonical name when requested
+- Type = MX
+> Name is the domain name
+>
+> Value is the name of the mail server associated with this domain
+
+### DNS Resolution Techniques
+
+DNS has two methods of resolution: 
+- Iterative
+- Recursive
+
+When a client sends an iterative request to a name server:
+- The server responds the name of another server that has the information
+
+<img width="615" height="502" alt="{8A155623-52C7-4914-AD3E-59ED57D343F0}" src="https://github.com/user-attachments/assets/e5df81b7-d957-47d5-af2a-f8e1ea9de7d3" />
