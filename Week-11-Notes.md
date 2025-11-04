@@ -106,3 +106,110 @@ When a client sends an iterative request to a name server:
 - The server responds the name of another server that has the information
 
 <img width="615" height="502" alt="{8A155623-52C7-4914-AD3E-59ED57D343F0}" src="https://github.com/user-attachments/assets/e5df81b7-d957-47d5-af2a-f8e1ea9de7d3" />
+
+### Recursive resolution
+
+A client sends a request to the server
+
+that server then sends requests to other servers (iterative) to find the necessary records
+
+then returns them to the client
+
+<img width="668" height="547" alt="{611F91F9-AA34-4056-B1B7-D5B538304F14}" src="https://github.com/user-attachments/assets/9bafe2d0-718c-4ac4-9108-8c1ac2d0dad9" />
+
+Not all servers support recursion
+
+typically local dns servers will support recursion only for clients on it's local network
+> e.g. champlain servers would only perform recursion to clients on the champlain network
+for security and performance issues
+
+### Open resolvers and amplification attacks
+
+If a DNS server supports recursion to the outside world
+- Known as Open Resolver
+- Can be used in DoS attacks
+- DNS uses UDP, so source address of requests can be spoofed
+- The spoofed requests use victims ip
+- All answers get sent to victim
+- Can "amplify": small question and large answer
+
+<img width="643" height="353" alt="{A70AAE79-7A11-4C1A-AC9E-644FC9B90C59}" src="https://github.com/user-attachments/assets/6fb6d969-0e17-4c2a-bbf7-5c88ecb3c234" />
+
+### VLAN
+
+A vlan is 
+
+- A group of devices on one or more LANs that are configured to communicate as if they were attached to the same wire
+
+- When in fact they are located on a number of different LAN segments
+
+- Because VLANs are based on logical instead of physical connections they are extremely flexible 
+
+VLANs define broadcast domains in a layer 2 network 
+- A broadcast domain is the set of all devices that will recieve broadcast frames originating from any device within the set
+- Broadcast domains are typically bounded by routers because routers do not forward broadcast frames
+
+-Traffic cannot pass directly to another VLAN (between broadcast domains) within the switch or between two switches. To interconnect two different vlans you must use routers or layer 3 switches
+- VLANs are often associated with IP subnetworks for example, all of the end stations in a particular IP subnet belong to the same VLAN. traffic between vlans must be routed
+
+### VLAN Tagging
+How do trunk ports know what VLAN a packet is for?
+- In other words, how do the switches know that a packet between a 1st floor marketing PC and a 3rd floor marketing PC know they are on a the same VLAN?
+- As packets are sent from one switch to another over
+> A tag is added to the ethernet header with the VLAN ID
+>
+> or if untagged, the switches assume it is on the "Native" VLAN
+>
+> The native vlan is essentially a default vlan
+>
+> Native VLAN can be defined by admin
+
+### IEEE 802.1Q (Dot1q) 
+
+- Dot1q is a common VLAN taggin standard for Ethernet
+- The 802.1Q header is inserted into Ethernet frame before crossing trunk ports
+- 32 bit header (4 byte)
+> 16 bits is the tag protocol ID
+>
+> Last 12 Bits is the VLAN ID number 
+>
+> e.g. 10 for engineering, 20 for marketing
+
+<img width="521" height="164" alt="{8C0F49D1-9B23-4A97-B9D5-71E5D7098D0B}" src="https://github.com/user-attachments/assets/deaa6050-4508-4d14-973d-d4163de136dd" />
+
+<img width="875" height="129" alt="{B4B14A17-4626-4275-9C63-109C98AA37E3}" src="https://github.com/user-attachments/assets/7825dfa7-d1f4-4d09-b507-3c4f9973d54e" />
+
+### 802.1Q Format
+
+- Tag protocol identifier (TPID)
+> A 16 bit field set to a value 0x8100 in order to identify the frame as an IEEE 802.1Q-tagged frame
+- Tag control information (TCI)
+> a 16 bit field containing the following sub-fields:
+
+priority code point (PCP) A 3 bit field which refers to the IEEE 802.1p class of service
+
+drop eligible indicator (DEI) A 1 bit field. may be used to indicate frames eligible to be dropped in the presence of congestion
+
+Vlan Identifier (VID) a 12 bit field specifying the VLAN to which frame belogs
+> the hexadecimal values of 0x000 and 0xFFF are reserved
+>
+> all other values may be used as VLAN identifiers allowing up to 4094 vlans
+>
+> however many devices have limits on how many vlans they can support
+>
+> so any valid vlan id can be used but switch may only support 255 vlans total
+
+### VLAN and switch interfaces
+
+When using VLANs, switchports need to be configured for the appropriate vlan
+
+two types of port configurations:
+> access an access port is for end devices, only assigned a single vlan
+>
+> trunk ports carry multiple vlans and are used to connect switches, allows for the vlan to span across multiple switches (trunk ports tag the packets with the vlan id #, the vlan id #'s must be consistent across switches)
+
+### Access and Trunk ports
+
+- Ex. if we look at this picture the ports with the blue and red computers would be access ports these ports can only be in one vlan, and the two ports connecting the two switches are trunked, and can send packets on multiple vlans 
+
+<img width="580" height="164" alt="{9FF7B185-0D58-4F83-A6CC-82601477B365}" src="https://github.com/user-attachments/assets/c2a7b184-3571-4b8c-8ed9-c20722745889" />
