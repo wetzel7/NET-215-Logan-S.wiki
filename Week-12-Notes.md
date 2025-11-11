@@ -35,3 +35,93 @@ Today, almost every URI is a URL
 > /graphics/image.png
 >
 > /help/articles/how-do-i-set-up-a-webpage.html
+
+### Relative Paths
+
+- When a user clicks a relative paths, the browser takes them to that location on the current site.
+- For that reason you can only use relative paths when linking to pages or files within your site, and you must use absolute paths if you're linking to a location on another website.
+> <a href="linkhere.html">Click Me</a>
+- This link points to a filename, with no path provided. This means that linkhere.html is located in the same folder as the page where this link appears
+
+### Understanding "Web Roots"
+
+- Paths in URLs are not the same as full file system paths on the server
+> They start at the "web root" directory
+
+- Web Root Directory:
+> The folder which web server software use to publish web resources
+>
+> for example, in apache on linux it is often /var/www/html
+>
+> In IIS for windows it is often C:\InetPub
+
+### URL and Web Root Example
+
+- Imagine the URL: http://test.com/cncs/cyber.html
+> - cncs is a folder
+> - cyber.html is the file (resource)
+
+- So where would you find cyber.html on the local filesystem?
+> - On an apache server, cyber.html could be found in /var/www/html/cncs/cyber.html
+>
+> On an IIS server, cyber.html could be found in c:\InetPub\cncs\cyber.html
+
+- So if apache is used, could http://test.com/var/www/html/cncs/cyber.html locate the same cyber.html file?
+- No, because URL path starts from the Web Root
+- So the filesystem path in the URL would be 
+> /var/www/html/var/www/html/cncs/cyber.html
+
+### Foundation of the web
+
+3 foundations of the web:
+1. consistent formatting of resource/documents
+> Hypertext markup language
+2. Addressing scheme to uniquely locate any resources on the web
+> uniform resource locators (URLs)
+3. Protocol for exchanging resource on the web
+> Hypertext transfer protocol (HTTP)
+
+### HTTP Overview 
+
+<img width="905" height="228" alt="{4EE13D3C-C6B0-4B04-B2B8-3BAA9F008A71}" src="https://github.com/user-attachments/assets/72629f6f-249c-47b3-8849-f87850ceaba5" />
+
+### HTTP and TCP 
+
+- HTTP relies on TCP/IP for network communications
+
+- TCP provides reliable, connection oriented transmission
+
+- TCP provides sequencing and error-checking -- which is needed for HTTP to work on a complex and dynamic network like the internet
+
+### Simple HTTP Connection
+
+In TCP, you need the IP address of the server computer and the TCP port number associated with the specific software program running on the server
+
+<img width="641" height="131" alt="{5B62D070-20FB-4E58-BF84-EEA0F6883C2F}" src="https://github.com/user-attachments/assets/38a5d467-47aa-4e2e-aa01-d7e6bf0b4aa3" />
+
+- The first URL has the machine's IP address, "207.200.83.29", and port number 80
+
+- The second URL doesn't have a numeric IP address;
+- Hostnames can be converted into IP addresses through Domain Name Service
+
+- The final URL has no port number. When the port number is missing from an HTTP URL, the client assumes the default of 80
+
+### Web Resources
+
+- a Web resource is the source of web content
+- Static file on the web server's filesystem. These files can contain anything:
+> Text files
+>
+> HTML files
+>
+> Microsoft Word files
+>
+> Adobe acrobat files, jpeg image files, avi movie files, or any other format
+- Dynamic content resources can generate content. For example
+> Based on your identity
+>
+> Or on the time of day
+>
+> Or a live image from a camera
+>
+> Or let you trade stocks, search real estate databases, or buy gifts from online stores
