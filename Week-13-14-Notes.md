@@ -72,3 +72,46 @@ Some important response headers:
 > Used by clients to decide what program to use to display the data.
 - Last-Modified: When the page was last modified
 > If before data from If-Modified-Since, use cached page instead
+
+### HTTP GETs and POSTs
+
+What we've seen so far
+
+- Basic layers of HTTP messages:
+1. Start line
+> Request: Method such as GET, HEAD
+>
+> Response: Status Code
+2. Headers
+3. Body:
+> Typically Response Only
+>
+> POST is a request that uses the body
+
+Based on our captures... what do we know about HTTP Message privacy
+
+### HTTP Message Privacy
+
+- As we have seen in captures, anyone who is able to access a HTTP packet can read the contents
+- That means all headers (Response and Request)
+- All html returned from the site (Responses)
+- And... any data sent from the client to the server when completing forms
+
+### A bit about Forms
+- A webform, web form or HTML form on a web page allows a user to enter data that is:
+> Processed by a script in the browser (client-side)
+>
+> Or sent to a server for processing (server-side)
+
+- Forms are enclosed in the HTML <form> tag
+> This tag specifies the communication endpoint the data entered into the form should be submitted to
+>
+> and the method of submitting the data, GET or POST
+
+### Sample Form
+
+<img width="813" height="338" alt="image" src="https://github.com/user-attachments/assets/a71246bc-1e53-492a-8115-6c3870e152cc" />
+
+### GET and POSTs
+
+GET: sends form data to the server in the URL
