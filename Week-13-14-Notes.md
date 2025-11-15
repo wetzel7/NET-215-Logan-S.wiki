@@ -115,3 +115,40 @@ Based on our captures... what do we know about HTTP Message privacy
 ### GET and POSTs
 
 GET: sends form data to the server in the URL
+- Passes them as key/value pairs following in the "Query String" (after the ?)
+- For example:
+> GET /test/demo_form.asp?first_name=adam%last_name=goldstein HTTP/1.1
+>
+> Host: demo-site.com
+
+POST: sends the data in the body of the request
+- For example:
+> POST /test/demo_form.asp HTTP/1.1
+>
+> Host: demo-site.com
+>
+> first_name=adam&last_name=goldstein
+
+So - what is the impact of using the different methods?
+- GET requests:
+> Can be cached
+>
+> Remain in the browser history
+>
+> Can be bookmarked
+>
+> should never be used when dealing with sensitive data
+>
+> Have length restrictions
+- POST requests:
+> are never cached
+>
+> do not remain in the browser history
+>
+> cannot be bookmarked
+>
+> have no restrictions on data length
+
+Useful Comparison Table:
+
+<img width="1156" height="823" alt="image" src="https://github.com/user-attachments/assets/bfdf9b4f-f9f6-4f5c-b66d-e5f3c0432b94" />
