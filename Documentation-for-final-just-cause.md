@@ -22,3 +22,5 @@ Use the Packet Tracer File: [Net-215-Final-Debug.pkt](https://inst-fs-iad-prod.i
 **Provide detailed notes of the steps you went through troubleshoot these problems.**
 
 **The next question will ask you to specify the problem and the solution.**
+
+Provide description for each of the three problems in the exercise above and the solution you implemented to solve the problem.
